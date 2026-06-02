@@ -1,0 +1,75 @@
+{{ header }}
+
+ <!-- Shop Detail Start -->
+<div id="product-product">
+    <!-- Breadcrumb Start -->
+        <div class="container-fluid">
+            <div class="row px-xl-5">
+                <div class="col-12">
+                    <nav class="breadcrumb bg-light mb-30">
+                        {% for breadcrumb in breadcrumbs %}
+                            {% if loop.last %}
+                                <span class="breadcrumb-item active">{{ breadcrumb.text }}</span>
+                            {% else %}
+                                <a class="breadcrumb-item text-dark" href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>
+                            {% endif %}
+                        {% endfor %}
+                    </nav>
+                </div>
+            </div>
+        </div>
+    <!-- Breadcrumb End -->
+</div>
+    <div class="container-fluid pb-5">
+        <big>
+            <div class="row px-xl-5">
+                <div class="col-lg-5 mb-30 d-flex" style = "align-items: center; flex-direction: row; justify-content: center;">
+                    <a class="thumbnail" href="{{ popup }}" title="{{ heading_title }}">
+                        <img src="{{ thumb }}" width = 300px height =300px title="{{ heading_title }}" alt="{{ heading_title }}" />
+                    </a>     
+                </div>
+
+                <div class="col-lg-7 h-auto mb-30">
+                    <div class="h-100 bg-light p-30">
+                        <h3>{{ heading_title }}</h3>
+                        <ul class="list-unstyled">
+                            {% if manufacturer %}
+                            <li>{{ text_manufacturer }} <a href="{{ manufacturers }}">{{ manufacturer }}</a></li>
+                            {% endif %}
+                            <li>{{ text_model }} {{ model }}</li>
+                            {% if reward %}
+                            <li>{{ text_reward }} {{ reward }}</li>
+                            {% endif %}
+                            <li>{{ text_stock }} {{ stock }}</li>
+                        </ul>
+                        <div class="nav nav-tabs mb-4">
+                            Описание
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="tab-description">{{ description }}</div>
+                            <div class="d-flex align-items-center justify-content-right mt-2">
+                                {% if price %}
+                                <p class="price"> 
+                                    {% if not special %}
+                                        <h5>{{ price }}</h5>
+                                    {% else %}
+                                        <span class="price-new"><h5>{{ special }}</h5></span> 
+                                        <span class="price-old"><h6 class="text-muted ml-2"><del>{{ price }}</del></h6></span> 
+                                    {% endif %}
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div class="button-group d-flex justify-content-right">
+                                <a class="btn btn-outline-dark btn-square1 mar" onclick="cart.add('{{ product_id }}');"><i class="fa fa-shopping-cart pad"></i>{{ button_cart }}</a>
+                                <a class="btn btn-outline-dark btn-square1 mar" onclick="wishlist.add('{{ product_id }}');"><i class="fa fa-heart pad"></i>{{ button_wishlist }}</a>
+                                <a class="btn btn-outline-dark btn-square1 mar" onclick="compare.add('{{ product_id }}');"><i class="fa fa-sync-alt pad"></i>{{ button_compare }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </big>
+    </div>
+    <!-- Shop Detail End -->
+
+{{ footer }} 

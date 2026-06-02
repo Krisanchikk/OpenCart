@@ -1,0 +1,156 @@
+{{header}}
+<style>
+`  .blacktext {
+    color: black;
+  }`
+</style>
+<div id="product-category">
+    <!-- Breadcrumb Start -->
+        <div class="container-fluid">
+            <div class="row px-xl-5">
+                <div class="col-12">
+                    <nav class="breadcrumb bg-light mb-30">
+                        {% for breadcrumb in breadcrumbs %}
+                            {% if loop.last %}
+                                <span class="breadcrumb-item active">{{ breadcrumb.text }}</span>
+                            {% else %}
+                                <a class="breadcrumb-item text-dark" href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>
+                            {% endif %}
+                        {% endfor %}
+                    </nav>
+                </div>
+            </div>
+        </div>
+    <!-- Breadcrumb End -->
+</div>
+{% if success %}
+  <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+  </div>
+{% endif %}
+<div class="container-fluid">
+  <div class="row px-xl-5 pb-3">
+    {{column_left}}
+    {% if column_left and column_right %}
+      {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+      {% set class = 'col-sm-9' %}
+    {% else %}
+      {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1 class = "section-title position-relative text-uppercase mb-4">
+        <span class="bg-secondary pr-3">{{heading_title}}</span>
+      </h1>
+      {% if products %}
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <td colspan="{{ products|length + 1 }}">
+                <strong>
+                  {{ text_product }}
+                </strong>
+              </td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ text_name }}</td>
+              {% for product in products %}
+                <td><a href="{{ product.href }}"><strong>{{ product.name }}</strong></a></td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td>{{ text_image }}</td>
+              {% for product in products %}
+                <td>
+                  {% if product.thumb %} 
+                    <img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-thumbnail"/> 
+                  {% endif %}
+                </td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td>{{ text_price }}</td>
+              {% for product in products %}
+                <td>
+                  {% if product.price %}
+                    {% if not product.special %}
+                      {{ product.price }}
+                    {% else %}
+                      {{ product.special }}
+                      <strike>{{ product.price }}</strike> 
+                    {% endif %}
+                  {% endif %}
+                </td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td>{{ text_model }}</td>
+              {% for product in products %}
+                <td>{{ product.model }}</td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td>{{ text_manufacturer }}</td>
+              {% for product in products %}
+                <td>{{ product.manufacturer }}</td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td>{{ text_availability }}</td>
+              {% for product in products %}
+                <td>{{ product.availability }}</td>
+              {% endfor %} 
+            </tr>
+            {% if review_status %}
+              <tr>
+                <td>{{ text_rating }}</td>
+                {% for product in products %}
+                  <td> 
+                    {% for i in 1..5 %}
+                      {% if product.rating < i %} 
+                        <small class="fa fa-stack"><i class="fa fa-star-o fa-stack-2x"></i></small>
+                      {% else %} 
+                        <span class="fa fa-stack"><i class="fa fa-star fa-stack-2x"></i><i class="fa fa-star-o fa-stack-2x"></i></span> 
+                      {% endif %}
+                    {% endfor %} <br>
+                    {{ product.reviews }}
+                  </td>
+                {% endfor %} 
+              </tr>
+            {% endif %}
+            <tr>
+              <td>{{ text_weight }}</td>
+              {% for product in products %}
+                <td>{{ product.weight }}</td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td>{{ text_dimension }}</td>
+              {% for product in products %}
+                <td>{{ product.length }} x {{ product.width }} x {{ product.height }}</td>
+              {% endfor %} 
+            </tr>
+            <tr>
+              <td></td>
+              {% for product in products %}
+                <td>
+                  <input type="button" value="{{ button_cart }}" class="btn btn-primary btn-block" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum }}');" />
+                  <a href="{{ product.remove }}" class="btn btn-danger btn-block">{{ button_remove }}</a>
+                </td>
+              {% endfor %}
+            </tr>
+          </tbody>
+        </table>
+        <div class="buttons">
+          <div class="pull-right"><a href="{{ continue }}" class="btn btn-default">{{ button_continue }}</a></div>
+        </div>
+      {% else %}
+        <p>{{ text_empty }}</p>
+      {%endif%}
+    </div>
+    {{column_right}}
+  </div>
+</div>
+{{footer}}

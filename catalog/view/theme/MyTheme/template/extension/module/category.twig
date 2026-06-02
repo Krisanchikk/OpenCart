@@ -1,0 +1,20 @@
+
+<!-- Category Start -->
+  <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Выбор категории</span></h5>
+    {% for category in categories %}
+      {% if category.category_id == category_id %} 
+        <a href="{{ category.href }}" class="list-group-item active blacktext">{{ category.name }}</a>
+        {% if category.children %}
+          {% for child in category.children %}
+            {% if child.category_id == child_id %}
+              <a href="{{ child.href }}" class="list-group-item active blacktext">&nbsp;&nbsp;&nbsp;- {{ child.name }}</a>
+            {% else %} 
+              <a href="{{ child.href }}" class="list-group-item blacktext">&nbsp;&nbsp;&nbsp;- {{ child.name }}</a>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% else %} 
+        <a href="{{ category.href }}" class="list-group-item blacktext">{{ category.name }}</a>
+      {% endif %}
+    {% endfor %}
+<!-- Category End -->

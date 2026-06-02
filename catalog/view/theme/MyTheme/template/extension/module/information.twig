@@ -1,0 +1,16 @@
+<style>
+.blacktext {
+	color: black;
+}
+
+</style>
+<div class="row px-xl-5"> 
+  {% for information in informations %}
+    <h5 class="text-uppercase mx-xl-5 mb-5">
+      <a href="{{ information.href }}" class="blacktext">{{ information.title }}</a>
+    </h5>
+  {% endfor %}
+    <h5 class="text-uppercase mx-xl-5 mb-5">
+      <a href="{{ contact }}" class="blacktext">{{ text_contact }}</a>
+    </h5>
+</div>
